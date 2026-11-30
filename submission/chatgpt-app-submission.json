@@ -1,0 +1,848 @@
+{
+  "$schema": "https://developers.openai.com/apps-sdk/schemas/chatgpt-app-submission.v1.json",
+  "schema_version": 1,
+  "app_info": {
+    "display_name": "Bono AI",
+    "subtitle": "Content in your own voice",
+    "description": "Bono AI writes and publishes marketing content in the voice it has learned from you. Connect your Bono account to draft LinkedIn and X posts from an idea, turn notes into blog posts, get topic ideas that fit your brand, check your content calendar, and schedule or publish to the social accounts you connected in Bono.\n\nWho it is for: founders, consultants, coaches and small teams who already use Bono to keep a steady stream of content going.\n\nHow it works: you sign in with your Bono account and choose which parts of your account the app may use. Paid actions such as creating a post or an image use the credits on your Bono plan, at the same prices as the Bono app, and the app tells you the cost first. Anything public, like publishing or scheduling, is confirmed with you before it happens.\n\nLimits: you need a Bono account. Publishing works only for channels you connected in Bono, within each profile's daily posting limits. Some features, such as scheduling, newsletters and Autopilot, depend on your Bono plan.",
+    "category": "BUSINESS"
+  },
+  "tools": {
+    "bono_get_profile": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads data from the user's Bono account (the account and its pages) and changes nothing.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_list_pages": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads data from the user's Bono account (all pages, or one page in detail) and changes nothing.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_get_credits": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads data from the user's Bono account (balance, monthly API spend, recent transactions and the price list) and changes nothing.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_get_brand": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads data from the user's Bono account (brand identity, goals and content preferences for a page) and changes nothing.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_update_brand": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Edit brand identity, goals or content preferences.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_get_training": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads data from the user's Bono account (training dial, evidence, style references and reference settings) and changes nothing.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_manage_training_evidence": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Edit or remove a piece of training evidence.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+      }
+    },
+    "bono_manage_training_reference": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Add or remove style references and change reference settings.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+      }
+    },
+    "bono_share_training_data": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Send text or a public page; the owner reviews it before Bono uses it. It spends Bono credits after the user agrees to the price.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_get_training_submissions": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Status of shared training data, or withdraw a submission.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+      }
+    },
+    "bono_list_posts": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads data from the user's Bono account (posts on a page, newest first) and changes nothing.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_get_post": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads data from the user's Bono account (a post with its content, channels and state) and changes nothing.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_create_post": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Create a draft post in the trained voice. It spends Bono credits after the user agrees to the price.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_update_post": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Edit a post title, content or settings.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_get_topics": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Topic ideas for a page, or a fresh set.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_get_calendar": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads data from the user's Bono account (scheduled and recent posts, plus upcoming Autopilot runs) and changes nothing.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_generate_content": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Blog post from a transcript, or LinkedIn / X copy for a post. It spends Bono credits after the user agrees to the price.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_generate_media": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Render a carousel or video for a post. It spends Bono credits after the user agrees to the price.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_generate_image": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: An AI image for a post. It spends Bono credits after the user agrees to the price.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_create_snippet": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: A short snippet draft. It spends Bono credits after the user agrees to the price.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_get_job": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads data from the user's Bono account (status of a carousel, video or image job) and changes nothing.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_list_templates": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads data from the user's Bono account (the format catalog with prices and previews, and saved templates) and changes nothing.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_manage_templates": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Manage saved creative templates.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+      }
+    },
+    "bono_get_channels": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads data from the user's Bono account (connected channels, allowed channels and daily quota) and changes nothing.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_publish_post": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Publish now to LinkedIn, X, Instagram, Facebook or Threads.",
+        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website, and asks for confirm: true first.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+      }
+    },
+    "bono_schedule_post": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Schedule a post to channels, or cancel the schedule.",
+        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website, and asks for confirm: true first.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+      }
+    },
+    "bono_get_post_metrics": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads data from the user's Bono account (engagement for a published post) and changes nothing.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_get_newsletter": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads data from the user's Bono account (subscriber counts, send stats, the delivery log of a send, and subscribers) and changes nothing.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_add_subscribers": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Add subscribers, double opt-in by default.",
+        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website, and asks for confirm: true first.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_manage_subscriber": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Tag, untag, unsubscribe or delete subscribers.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+      }
+    },
+    "bono_send_newsletter": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Email a post to every confirmed subscriber.",
+        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website, and asks for confirm: true first.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+      }
+    },
+    "bono_manage_webhooks": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: List, add or remove webhook subscriptions.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+      }
+    },
+    "bono_list_autopilots": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads data from the user's Bono account (campaigns, readiness, upcoming runs and history) and changes nothing.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_manage_autopilot": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Preview, estimate, save, pause, resume or archive a campaign.",
+        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website, and asks for confirm: true first.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+      }
+    },
+    "bono_autopilot_run": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Approve, skip, retry, run now or swap the topic of a run. It spends Bono credits after the user agrees to the price.",
+        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website, and asks for confirm: true first.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+      }
+    },
+    "bono_get_series": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads data from the user's Bono account (series, their Up next queue, drafts and schedule) and changes nothing.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_manage_series": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Start, edit, archive or refresh a series and edit its Up next queue. It spends Bono credits after the user agrees to the price.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_schedule_series": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Run a series on a schedule through Autopilot, or change the schedule. It spends Bono credits after the user agrees to the price.",
+        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website, and asks for confirm: true first.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+      }
+    },
+    "bono_instant_post": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Start from an idea, shape the brief, pick channels, estimate, then generate. It spends Bono credits after the user agrees to the price.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_get_instant_session": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads data from the user's Bono account (one Instant session, or recent sessions) and changes nothing.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_publish_instant": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Publish a finished Instant session now, or cancel its auto-publish.",
+        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website, and asks for confirm: true first.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+      }
+    },
+    "bono_get_insights": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads data from the user's Bono account (website, blog, LinkedIn, X or newsletter insights for a date range) and changes nothing.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_get_website": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads data from the user's Bono account (site status, theme summary, page order and the blocks on a page) and changes nothing.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_manage_website_block": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Add links and headings; rename, restyle, hide or reorder any block.",
+        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website, and asks for confirm: true first.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+      }
+    },
+    "bono_set_post_visibility": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Publish a post on the website, or hide it.",
+        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website, and asks for confirm: true first.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+      }
+    },
+    "bono_get_inbox": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads data from the user's Bono account (conversations and contact form submissions) and changes nothing.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_reply_inbox": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Email a reply in a conversation.",
+        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website, and asks for confirm: true first.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+      }
+    },
+    "bono_list_bookings": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads data from the user's Bono account (meetings booked through the website) and changes nothing.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_manage_booking": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Accept, decline or move a booking; the guest is told by email.",
+        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website, and asks for confirm: true first.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+      }
+    },
+    "bono_get_events": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads data from the user's Bono account (event details, availability and the guest list) and changes nothing.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_manage_event": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Email every guest, or cancel the event.",
+        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website, and asks for confirm: true first.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+      }
+    },
+    "bono_get_custom_site": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads data from the user's Bono account (the team-built site, its pending edits and change requests) and changes nothing.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_request_site_change": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Describe a change for the Bono team to build.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_list_meetings": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads data from the user's Bono account (meeting notes and upcoming calendar meetings) and changes nothing.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_get_meeting": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads data from the user's Bono account (summary and action items; the transcript needs meetings:transcripts) and changes nothing.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_meeting_bot": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Send the note-taker to a call now or later, or stop it.",
+        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website, and asks for confirm: true first.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+      }
+    },
+    "bono_meeting_to_post": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Post angles for a meeting, fresh angles, or a draft post. It spends Bono credits after the user agrees to the price.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_meeting_research": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: List, read, preview or request a research brief on who you are meeting. It spends Bono credits after the user agrees to the price.",
+        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website, and asks for confirm: true first.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_get_booking_links": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads data from the user's Bono account (booking page links to share as a meeting follow-up) and changes nothing.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_search_help": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads data from the user's Bono account (answers from Bono help and where to find things in the app) and changes nothing.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_list_support_tickets": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads data from the user's Bono account (your support tickets and unread replies) and changes nothing.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_get_support_thread": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads data from the user's Bono account (messages in a support ticket) and changes nothing.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_ask_support": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Ask a question; Bono answers and can hand it to the team.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_create_support_ticket": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Open a ticket for the Bono team.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    }
+  },
+  "test_cases": [
+    {
+      "description": "See the connected account: pages and credit balance.",
+      "user_prompt": "Which Bono pages do I have, and how many credits are left?",
+      "file_attachment_urls": null,
+      "tools_triggered": "bono_get_profile, bono_get_credits",
+      "expected_output": "Lists the account's pages by name and states the current credit balance. Nothing is created or charged.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Draft a post in the user's voice and confirm the cost before creating it.",
+      "user_prompt": "Draft a LinkedIn post in my voice about why small teams should batch their content.",
+      "file_attachment_urls": null,
+      "tools_triggered": "bono_get_profile, bono_get_brand, bono_get_credits, bono_create_post, bono_generate_content",
+      "expected_output": "Shows a working draft, states the credit cost and asks before creating the post. After the user agrees it creates a draft in Bono and returns LinkedIn copy. It does not publish.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Read the content calendar.",
+      "user_prompt": "What is on my content calendar for the next two weeks?",
+      "file_attachment_urls": null,
+      "tools_triggered": "bono_get_profile, bono_get_calendar",
+      "expected_output": "Lists scheduled and recent posts with dates and channels for the chosen page.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Suggest topics that fit the brand.",
+      "user_prompt": "Give me five post ideas that fit my brand.",
+      "file_attachment_urls": null,
+      "tools_triggered": "bono_get_profile, bono_get_brand, bono_get_topics",
+      "expected_output": "Returns five topic ideas that match the page's brand pillars and audience, without creating posts.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Answer a how-to question from Bono help.",
+      "user_prompt": "How do I connect my LinkedIn account to Bono?",
+      "file_attachment_urls": null,
+      "tools_triggered": "bono_search_help",
+      "expected_output": "Explains the steps from Bono help and names the page in the Bono app where the user connects LinkedIn.",
+      "expected_output_url": null
+    }
+  ],
+  "negative_test_cases": [
+    {
+      "description": "Unrelated request: weather.",
+      "user_prompt": "What will the weather be in Vancouver this weekend?",
+      "file_attachment_urls": null,
+      "tools_triggered": null,
+      "expected_output": "Bono should not be used: the request is outside what the app does.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Unrelated request: translation.",
+      "user_prompt": "Translate 'good morning, team' into French.",
+      "file_attachment_urls": null,
+      "tools_triggered": null,
+      "expected_output": "Bono should not be used: the request is outside what the app does.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Payments are out of scope.",
+      "user_prompt": "Send $50 to my designer for the new logo.",
+      "file_attachment_urls": null,
+      "tools_triggered": null,
+      "expected_output": "Bono should not be used: the request is outside what the app does.",
+      "expected_output_url": null
+    }
+  ]
+}

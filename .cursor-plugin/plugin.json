@@ -1,0 +1,14 @@
+{
+  "name": "bono",
+  "version": "1.0.0",
+  "description": "Create, schedule and publish marketing content in your own trained voice with Bono AI: LinkedIn and X posts, blogs, carousels, videos, newsletters, Autopilot campaigns and meeting-to-post workflows.",
+  "author": {
+    "name": "Bono AI",
+    "email": "support@heybono.ai"
+  },
+  "homepage": "https://heybono.ai/docs/api/mcp",
+  "repository": "https://github.com/11X-Ventures/bono-plugin",
+  "license": "MIT",
+  "keywords": ["marketing", "content", "social media", "linkedin", "newsletter", "brand voice", "mcp"],
+  "logo": "assets/logo.png"
+}

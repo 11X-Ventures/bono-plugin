@@ -1,0 +1,19 @@
+{
+  "name": "bono",
+  "owner": {
+    "name": "Bono AI",
+    "email": "support@heybono.ai"
+  },
+  "metadata": {
+    "description": "Bono AI for Claude Code: marketing content in your own trained voice."
+  },
+  "plugins": [
+    {
+      "name": "bono",
+      "source": "./",
+      "description": "Create, schedule and publish marketing content in your own trained voice with Bono AI.",
+      "category": "marketing",
+      "homepage": "https://heybono.ai/docs/api/mcp"
+    }
+  ]
+}

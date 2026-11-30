@@ -1,0 +1,104 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "bono",
+  "version": "1.0.0",
+  "description": "Create, schedule and publish marketing content in your own trained voice with Bono AI.",
+  "author": {
+    "name": "Bono AI",
+    "email": "support@heybono.ai",
+    "url": "https://heybono.ai"
+  },
+  "homepage": "https://heybono.ai/docs/api/mcp",
+  "repository": "https://github.com/11X-Ventures/bono-plugin",
+  "license": "MIT",
+  "keywords": ["marketing", "content", "social media", "linkedin", "newsletter", "brand voice"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Bono AI",
+        "shortDescription": "Content in your own voice",
+        "longDescription": "Bono AI writes and publishes marketing content in the voice it has learned from you. Connect your Bono account to draft LinkedIn and X posts from an idea, turn notes into blog posts, get topic ideas that fit your brand, check your content calendar, and schedule or publish to the social accounts you connected in Bono.\n\nWho it is for: founders, consultants, coaches and small teams who already use Bono to keep a steady stream of content going.\n\nHow it works: you sign in with your Bono account and choose which parts of your account the app may use. Paid actions such as creating a post or an image use the credits on your Bono plan, at the same prices as the Bono app, and the app tells you the cost first. Anything public, like publishing or scheduling, is confirmed with you before it happens.\n\nLimits: you need a Bono account. Publishing works only for channels you connected in Bono, within each profile's daily posting limits. Some features, such as scheduling, newsletters and Autopilot, depend on your Bono plan.",
+        "developerName": "Bono AI",
+        "category": "Business",
+        "capabilities": [
+          "Draft posts in your trained voice",
+          "Rewrite a post for LinkedIn or X",
+          "Suggest topics that fit your brand",
+          "Show your content calendar",
+          "Schedule or publish to connected channels",
+          "Generate images, carousels and videos",
+          "Answer questions about using Bono"
+        ],
+        "websiteURL": "https://heybono.ai",
+        "supportURL": "https://heybono.ai/support",
+        "privacyPolicyURL": "https://heybono.ai/privacy",
+        "termsOfServiceURL": "https://heybono.ai/terms",
+        "defaultPrompt": [
+          "Draft a LinkedIn post in my voice about what I learned this week.",
+          "What is on my content calendar for the next two weeks?",
+          "Give me five post ideas that fit my brand."
+        ],
+        "brandColor": "#5A34F4",
+        "brandColorDark": "#9177F8",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "See the connected account: pages and credit balance.",
+              "prompt": "Which Bono pages do I have, and how many credits are left?",
+              "tools_triggered": "bono_get_profile, bono_get_credits",
+              "expected_behavior": "Lists the account's pages by name and states the current credit balance. Nothing is created or charged."
+            },
+            {
+              "description": "Draft a post in the user's voice and confirm the cost before creating it.",
+              "prompt": "Draft a LinkedIn post in my voice about why small teams should batch their content.",
+              "tools_triggered": "bono_get_profile, bono_get_brand, bono_get_credits, bono_create_post, bono_generate_content",
+              "expected_behavior": "Shows a working draft, states the credit cost and asks before creating the post. After the user agrees it creates a draft in Bono and returns LinkedIn copy. It does not publish."
+            },
+            {
+              "description": "Read the content calendar.",
+              "prompt": "What is on my content calendar for the next two weeks?",
+              "tools_triggered": "bono_get_profile, bono_get_calendar",
+              "expected_behavior": "Lists scheduled and recent posts with dates and channels for the chosen page."
+            },
+            {
+              "description": "Suggest topics that fit the brand.",
+              "prompt": "Give me five post ideas that fit my brand.",
+              "tools_triggered": "bono_get_profile, bono_get_brand, bono_get_topics",
+              "expected_behavior": "Returns five topic ideas that match the page's brand pillars and audience, without creating posts."
+            },
+            {
+              "description": "Answer a how-to question from Bono help.",
+              "prompt": "How do I connect my LinkedIn account to Bono?",
+              "tools_triggered": "bono_search_help",
+              "expected_behavior": "Explains the steps from Bono help and names the page in the Bono app where the user connects LinkedIn."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated request: weather.",
+              "prompt": "What will the weather be in Vancouver this weekend?"
+            },
+            {
+              "description": "Unrelated request: translation.",
+              "prompt": "Translate 'good morning, team' into French."
+            },
+            {
+              "description": "Payments are out of scope.",
+              "prompt": "Send $50 to my designer for the new logo."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Bono AI does not sell products or take payments in the app. Some actions use credits from the user's existing Bono plan, and the app states the cost before using them."
+      },
+      "publication": {
+        "release_notes": "First release: sign in with your Bono account, draft posts in your trained voice, check your calendar and topics, and schedule or publish to connected channels."
+      }
+    }
+  }
+}

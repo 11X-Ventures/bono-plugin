@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "bono": {
+      "type": "http",
+      "url": "https://api.heybono.ai/mcp"
+    }
+  }
+}
