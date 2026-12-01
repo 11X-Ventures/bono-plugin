@@ -9,7 +9,7 @@ Bono keeps a trained model of how the user writes. Use it instead of writing in 
 
 1. Call `bono_get_profile` to find the user's pages. If there is more than one, ask which page the post is for.
 2. Call `bono_get_brand` for that page (and `bono_get_training` when it is available) so the draft matches their pillars, audience and tone.
-3. Write a short working draft from the user's idea: a title and a body in plain text. Show it and let them adjust the angle before spending credits.
+3. Write a short working draft from the user's idea: a title and a body in plain text. Check it with the `check-draft-for-ai-tells` skill and fix what it flags, then show it and let them adjust the angle before spending credits.
 4. Creating the post costs credits. Check the price with `bono_get_credits`, tell the user, and wait for a clear yes. Then call `bono_create_post` with `pageId`, `title` and `content`.
 5. For channel copy, call `bono_generate_content` with `format: "linkedin"` or `format: "twitter"` and the new `postId`. Each call costs credits, so ask first. Show the result.
 6. Stop here unless the user asks to post it. Publishing is public and cannot be undone:

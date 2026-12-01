@@ -95,6 +95,14 @@ The chat at the top is an illustration drawn with the Bono design system; each A
 - **set-up-autopilot**: plan an Autopilot campaign, preview it, estimate credits, and turn it on only after you agree.
 - **start-a-series**: design a recurring series and make or schedule the first episode.
 - **turn-meeting-into-posts**: turn the best moments of a recorded meeting into draft posts.
+- **check-draft-for-ai-tells**: check a draft for writing that sounds machine-made and for channel limits before it goes out, and fix only what was flagged.
+
+## Open source
+
+Two parts of how Bono writes are open source in [11X-Ventures/bono-kit](https://github.com/11X-Ventures/bono-kit) (MIT):
+
+- [`@heybono/voice`](https://github.com/11X-Ventures/bono-kit/tree/main/packages/voice): the `voice.md` format for describing how someone writes, and a CLI that turns it into a system prompt or an editor rule.
+- [`@heybono/unslop`](https://github.com/11X-Ventures/bono-kit/tree/main/packages/unslop): a linter for AI-sounding writing and channel limits. The `check-draft-for-ai-tells` skill uses its rules.
 
 The same workflows are available as MCP prompts on the server (`get_started`, `set_up_autopilot`, `weekly_content_review`, `start_a_series`, `turn_meeting_into_posts`).
 
