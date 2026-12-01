@@ -14,7 +14,6 @@ rm -rf "$PKG" "$OUT/bono-chatgpt.zip"
 mkdir -p "$PKG/skills" "$PKG/assets"
 cp "$ROOT/chatgpt/plugin.json" "$ROOT/chatgpt/mcp.json" "$PKG/"
 cp -R "$ROOT/skills/." "$PKG/skills/"
-cp -R "$ROOT/chatgpt/skills/." "$PKG/skills/"
 cp "$ROOT/assets/logo.png" "$ROOT/assets/icon.png" "$PKG/assets/"
 
 (cd "$PKG" && zip -qr "$OUT/bono-chatgpt.zip" plugin.json mcp.json skills assets)

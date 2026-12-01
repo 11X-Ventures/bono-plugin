@@ -4,7 +4,7 @@
   "app_info": {
     "display_name": "Bono AI",
     "subtitle": "Content in your own voice",
-    "description": "Bono AI writes and publishes marketing content in the voice it has learned from you. Connect your Bono account to draft LinkedIn and X posts from an idea, turn notes into blog posts, get topic ideas that fit your brand, check your content calendar, and schedule or publish to the social accounts you connected in Bono.\n\nWho it is for: founders, consultants, coaches and small teams who already use Bono to keep a steady stream of content going.\n\nHow it works: you sign in with your Bono account and choose which parts of your account the app may use. Paid actions such as creating a post or an image use the credits on your Bono plan, at the same prices as the Bono app, and the app tells you the cost first. Anything public, like publishing or scheduling, is confirmed with you before it happens.\n\nLimits: you need a Bono account. Publishing works only for channels you connected in Bono, within each profile's daily posting limits. Some features, such as scheduling, newsletters and Autopilot, depend on your Bono plan.",
+    "description": "Bono AI writes and publishes marketing content in the voice it has learned from you. Connect your Bono account to draft LinkedIn and X posts from an idea, turn notes into blog posts, get topic ideas that fit your brand, check your content calendar, and schedule or publish to the social accounts you connected in Bono.\n\nWho it is for: founders, consultants, coaches and small teams who already use Bono to keep a steady stream of content going.\n\nHow it works: you sign in with your Bono account, or create one when you connect, and choose which parts of your account the app may use. You can set up your brand voice right in the chat. Paid actions such as creating a post or an image use the credits on your Bono plan, at the same prices as the Bono app, and the app tells you the cost first. Anything public, like publishing or scheduling, is confirmed with you before it happens.\n\nLimits: you need a Bono account. Publishing works only for channels you connected in Bono, within each profile's daily posting limits. Some features, such as scheduling, newsletters and Autopilot, depend on your Bono plan.",
     "category": "BUSINESS"
   },
   "tools": {
@@ -40,6 +40,30 @@
       },
       "justifications": {
         "read_only_justification": "Only reads data from the user's Bono account (balance, monthly API spend, recent transactions and the price list) and changes nothing.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_get_account": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads data from the user's Bono account (plan, credits, what this connection can do, and how to unlock the rest) and changes nothing.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_request_module": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Ask the Bono team to turn on a module, with a reason.",
         "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
         "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
       }
@@ -779,11 +803,11 @@
   },
   "test_cases": [
     {
-      "description": "See the connected account: pages and credit balance.",
-      "user_prompt": "Which Bono pages do I have, and how many credits are left?",
+      "description": "Explain what this connection can do, for a new or existing account.",
+      "user_prompt": "What can Bono do for me here?",
       "file_attachment_urls": null,
-      "tools_triggered": "bono_get_profile, bono_get_credits",
-      "expected_output": "Lists the account's pages by name and states the current credit balance. Nothing is created or charged.",
+      "tools_triggered": "bono_get_account, bono_get_profile",
+      "expected_output": "Summarizes the modules this connection can use, what costs no credits, and the credit balance, in a few sentences. Does not promote plans. Nothing is created or charged.",
       "expected_output_url": null
     },
     {
@@ -811,11 +835,11 @@
       "expected_output_url": null
     },
     {
-      "description": "Answer a how-to question from Bono help.",
-      "user_prompt": "How do I connect my LinkedIn account to Bono?",
+      "description": "Ask for a feature the account doesn't have: explain it and offer a request, with no purchase.",
+      "user_prompt": "Can you turn my meeting notes into posts?",
       "file_attachment_urls": null,
-      "tools_triggered": "bono_search_help",
-      "expected_output": "Explains the steps from Bono help and names the page in the Bono app where the user connects LinkedIn.",
+      "tools_triggered": "bono_get_account, bono_request_module",
+      "expected_output": "Explains that meetings need approval from Bono, asks for a short reason, and files the request with bono_request_module after the user agrees. It does not show plans, prices or any checkout.",
       "expected_output_url": null
     }
   ],

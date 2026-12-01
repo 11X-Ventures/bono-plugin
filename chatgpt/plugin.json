@@ -17,7 +17,7 @@
       "interface": {
         "displayName": "Bono AI",
         "shortDescription": "Content in your own voice",
-        "longDescription": "Bono AI writes and publishes marketing content in the voice it has learned from you. Connect your Bono account to draft LinkedIn and X posts from an idea, turn notes into blog posts, get topic ideas that fit your brand, check your content calendar, and schedule or publish to the social accounts you connected in Bono.\n\nWho it is for: founders, consultants, coaches and small teams who already use Bono to keep a steady stream of content going.\n\nHow it works: you sign in with your Bono account and choose which parts of your account the app may use. Paid actions such as creating a post or an image use the credits on your Bono plan, at the same prices as the Bono app, and the app tells you the cost first. Anything public, like publishing or scheduling, is confirmed with you before it happens.\n\nLimits: you need a Bono account. Publishing works only for channels you connected in Bono, within each profile's daily posting limits. Some features, such as scheduling, newsletters and Autopilot, depend on your Bono plan.",
+        "longDescription": "Bono AI writes and publishes marketing content in the voice it has learned from you. Connect your Bono account to draft LinkedIn and X posts from an idea, turn notes into blog posts, get topic ideas that fit your brand, check your content calendar, and schedule or publish to the social accounts you connected in Bono.\n\nWho it is for: founders, consultants, coaches and small teams who already use Bono to keep a steady stream of content going.\n\nHow it works: you sign in with your Bono account, or create one when you connect, and choose which parts of your account the app may use. You can set up your brand voice right in the chat. Paid actions such as creating a post or an image use the credits on your Bono plan, at the same prices as the Bono app, and the app tells you the cost first. Anything public, like publishing or scheduling, is confirmed with you before it happens.\n\nLimits: you need a Bono account. Publishing works only for channels you connected in Bono, within each profile's daily posting limits. Some features, such as scheduling, newsletters and Autopilot, depend on your Bono plan.",
         "developerName": "Bono AI",
         "category": "Business",
         "capabilities": [
@@ -48,10 +48,10 @@
         "test_cases": {
           "positive": [
             {
-              "description": "See the connected account: pages and credit balance.",
-              "prompt": "Which Bono pages do I have, and how many credits are left?",
-              "tools_triggered": "bono_get_profile, bono_get_credits",
-              "expected_behavior": "Lists the account's pages by name and states the current credit balance. Nothing is created or charged."
+              "description": "Explain what this connection can do, for a new or existing account.",
+              "prompt": "What can Bono do for me here?",
+              "tools_triggered": "bono_get_account, bono_get_profile",
+              "expected_behavior": "Summarizes the modules this connection can use, what costs no credits, and the credit balance, in a few sentences. Does not promote plans. Nothing is created or charged."
             },
             {
               "description": "Draft a post in the user's voice and confirm the cost before creating it.",
@@ -72,10 +72,10 @@
               "expected_behavior": "Returns five topic ideas that match the page's brand pillars and audience, without creating posts."
             },
             {
-              "description": "Answer a how-to question from Bono help.",
-              "prompt": "How do I connect my LinkedIn account to Bono?",
-              "tools_triggered": "bono_search_help",
-              "expected_behavior": "Explains the steps from Bono help and names the page in the Bono app where the user connects LinkedIn."
+              "description": "Ask for a feature the account doesn't have: explain it and offer a request, with no purchase.",
+              "prompt": "Can you turn my meeting notes into posts?",
+              "tools_triggered": "bono_get_account, bono_request_module",
+              "expected_behavior": "Explains that meetings need approval from Bono, asks for a short reason, and files the request with bono_request_module after the user agrees. It does not show plans, prices or any checkout."
             }
           ],
           "negative": [

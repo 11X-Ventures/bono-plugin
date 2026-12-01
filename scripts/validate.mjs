@@ -62,10 +62,9 @@ for (const c of cases.positive || []) {
 
 // Skills: front matter, and no rival assistant names or pricing words in what ChatGPT ships.
 const RIVALS = /\b(ChatGPT|OpenAI|Claude|Anthropic|Gemini|Copilot|Perplexity|Grok|Muse|Cursor)\b/;
-const skillDirs = [
-  ...fs.readdirSync(path.join(root, 'skills')).map((d) => path.join('skills', d)),
-  ...fs.readdirSync(path.join(root, 'chatgpt/skills')).map((d) => path.join('chatgpt/skills', d)),
-];
+const skillDirs = fs.readdirSync(path.join(root, 'skills')).map((d) => path.join('skills', d));
+const onboarding = (openai.onboardingSkill || '').replace(/^\.\//, '');
+if (onboarding && !fs.existsSync(path.join(root, onboarding))) fail(`chatgpt: onboardingSkill not found: ${onboarding}`);
 for (const dir of skillDirs) {
   const file = path.join(root, dir, 'SKILL.md');
   if (!fs.existsSync(file)) {
