@@ -36,6 +36,11 @@ if (servers.length !== 1) fail('chatgpt/mcp.json: exactly one MCP server is allo
 for (const s of servers) {
   if (s.type !== 'streamable-http' || s.url !== MCP_URL) fail('chatgpt/mcp.json: server must be streamable-http at ' + MCP_URL);
   if (s.headers) fail('chatgpt/mcp.json: public submissions reject server headers');
+  const auth = s.extensions?.['com.openai']?.auth;
+  if (auth?.type !== 'oauth' || !/^https:\/\//.test(auth.authorizationUrl || '') || !/^https:\/\//.test(auth.tokenUrl || '')) {
+    fail('chatgpt/mcp.json: extensions["com.openai"].auth needs type oauth with https authorizationUrl and tokenUrl');
+  }
+  if (!['cimd', 'dcr', 'provided'].includes(auth?.client?.mode)) fail('chatgpt/mcp.json: auth.client.mode must be cimd, dcr or provided');
 }
 const openai = chat.extensions?.['com.openai'] || {};
 const ui = openai.interface || {};
