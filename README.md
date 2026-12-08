@@ -124,7 +124,7 @@ node scripts/validate.mjs           # check every manifest and skill
 claude plugin validate .claude-plugin/plugin.json
 ```
 
-To publish a new version to the MCP Registry, bump `version` in `server.json` and the plugin manifests, then run `mcp-publisher login github --token "$(gh auth token)"` (an owner of 11X-Ventures, with `read:org`) and `mcp-publisher publish`.
+To publish a new version to the MCP Registry, bump `version` in `server.json` and the plugin manifests, then push a `v*` tag (or run the **Publish to MCP Registry** workflow by hand). The workflow signs in with GitHub Actions OIDC, which is what grants the `io.github.11X-Ventures` namespace.
 
 To try the Cursor plugin locally, copy this folder to `~/.cursor/plugins/local/bono` and reload the window. For Claude Code, run `/plugin marketplace add ./` from this folder.
 
