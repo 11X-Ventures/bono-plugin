@@ -83,6 +83,7 @@ The chat at the top is an illustration drawn with the Bono design system; each A
 | `.cursor-plugin/plugin.json`, `mcp.json` | Cursor plugin |
 | `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.mcp.json` | Claude Code plugin and marketplace |
 | `chatgpt/` | ChatGPT Apps package (Agent Plugins format). `scripts/build-chatgpt-zip.sh` builds the upload ZIP. |
+| `server.json` | Official MCP Registry listing (`io.github.11X-Ventures/bono`) |
 | `skills/` | Guided workflows shared by every package |
 | `submission/` | Directory submission material generated from the server's tool list |
 | `assets/` | Icons, and `screenshots/` for this README and directory listings |
@@ -122,6 +123,8 @@ node scripts/validate.mjs           # check every manifest and skill
 ./scripts/build-chatgpt-zip.sh      # dist/bono-chatgpt.zip for the OpenAI dashboard
 claude plugin validate .claude-plugin/plugin.json
 ```
+
+To publish a new version to the MCP Registry, bump `version` in `server.json` and the plugin manifests, then run `mcp-publisher login github --token "$(gh auth token)"` (an owner of 11X-Ventures, with `read:org`) and `mcp-publisher publish`.
 
 To try the Cursor plugin locally, copy this folder to `~/.cursor/plugins/local/bono` and reload the window. For Claude Code, run `/plugin marketplace add ./` from this folder.
 

@@ -60,6 +60,16 @@ for (const c of cases.positive || []) {
   if (!c.tools_triggered || !c.expected_behavior) fail(`chatgpt: positive case "${c.description}" needs tools_triggered and expected_behavior`);
 }
 
+// MCP Registry
+const registry = read('server.json');
+if (registry.name !== 'io.github.11X-Ventures/bono') fail('server.json: name must be io.github.11X-Ventures/bono');
+if ((registry.description || '').length > 100) fail('server.json: description is over 100 characters');
+if (registry.version !== cursor.version) fail('server.json: version must match .cursor-plugin/plugin.json');
+const remotes = registry.remotes || [];
+if (remotes.length !== 1 || remotes[0].type !== 'streamable-http' || remotes[0].url !== MCP_URL) {
+  fail('server.json: one streamable-http remote at ' + MCP_URL);
+}
+
 // Skills: front matter, and no rival assistant names or pricing words in what ChatGPT ships.
 const RIVALS = /\b(ChatGPT|OpenAI|Claude|Anthropic|Gemini|Copilot|Perplexity|Grok|Muse|Cursor)\b/;
 const skillDirs = fs.readdirSync(path.join(root, 'skills')).map((d) => path.join('skills', d));
@@ -87,4 +97,4 @@ if (errors.length) {
   console.error(errors.map((e) => `✗ ${e}`).join('\n'));
   process.exit(1);
 }
-console.log('✓ Cursor, Claude Code and ChatGPT packages look valid');
+console.log('✓ Cursor, Claude Code, ChatGPT and MCP Registry packages look valid');

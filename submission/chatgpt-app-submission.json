@@ -113,7 +113,7 @@
       "justifications": {
         "read_only_justification": "Changes the user's Bono account. What it does: Edit or remove a piece of training evidence.",
         "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
-        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back."
       }
     },
     "bono_manage_training_reference": {
@@ -125,7 +125,7 @@
       "justifications": {
         "read_only_justification": "Changes the user's Bono account. What it does: Add or remove style references and change reference settings.",
         "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
-        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back."
       }
     },
     "bono_share_training_data": {
@@ -149,7 +149,7 @@
       "justifications": {
         "read_only_justification": "Changes the user's Bono account. What it does: Status of shared training data, or withdraw a submission.",
         "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
-        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back."
       }
     },
     "bono_list_posts": {
@@ -183,7 +183,7 @@
         "destructiveHint": false
       },
       "justifications": {
-        "read_only_justification": "Changes the user's Bono account. What it does: Create a draft post in the trained voice. It spends Bono credits after the user agrees to the price.",
+        "read_only_justification": "Changes the user's Bono account. What it does: Create a draft post, optionally with your own cover and channel media. It spends Bono credits after the user agrees to the price.",
         "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
         "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
       }
@@ -195,7 +195,31 @@
         "destructiveHint": false
       },
       "justifications": {
-        "read_only_justification": "Changes the user's Bono account. What it does: Edit a post title, content or settings.",
+        "read_only_justification": "Changes the user's Bono account. What it does: Edit a post title, content, cover or channel media.",
+        "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
+        "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
+      }
+    },
+    "bono_media": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Upload images, videos and carousel PDFs from a URL, base64 or a signed upload; list, check quota, delete.",
+        "open_world_justification": "Downloads a file from a public https link the user gives. It does not post, send or change anything outside Bono.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back."
+      }
+    },
+    "bono_set_post_media": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes the user's Bono account. What it does: Choose a post's cover and the images, carousel or video each channel publishes with.",
         "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
         "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
       }
@@ -305,7 +329,7 @@
       "justifications": {
         "read_only_justification": "Changes the user's Bono account. What it does: Manage saved creative templates.",
         "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
-        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back."
       }
     },
     "bono_get_channels": {
@@ -328,8 +352,8 @@
       },
       "justifications": {
         "read_only_justification": "Changes the user's Bono account. What it does: Publish now to LinkedIn, X, Instagram, Facebook or Threads.",
-        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website, and asks for confirm: true first.",
-        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back."
       }
     },
     "bono_schedule_post": {
@@ -340,8 +364,8 @@
       },
       "justifications": {
         "read_only_justification": "Changes the user's Bono account. What it does: Schedule a post to channels, or cancel the schedule.",
-        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website, and asks for confirm: true first.",
-        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back."
       }
     },
     "bono_get_post_metrics": {
@@ -376,7 +400,7 @@
       },
       "justifications": {
         "read_only_justification": "Changes the user's Bono account. What it does: Add subscribers, double opt-in by default.",
-        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website, and asks for confirm: true first.",
+        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website.",
         "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
       }
     },
@@ -389,7 +413,7 @@
       "justifications": {
         "read_only_justification": "Changes the user's Bono account. What it does: Tag, untag, unsubscribe or delete subscribers.",
         "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
-        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back. Those actions require confirm: true, set only after the user agrees."
       }
     },
     "bono_send_newsletter": {
@@ -400,8 +424,8 @@
       },
       "justifications": {
         "read_only_justification": "Changes the user's Bono account. What it does: Email a post to every confirmed subscriber.",
-        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website, and asks for confirm: true first.",
-        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website. Those actions require confirm: true, set only after the user agrees.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back. Those actions require confirm: true, set only after the user agrees."
       }
     },
     "bono_manage_webhooks": {
@@ -413,7 +437,7 @@
       "justifications": {
         "read_only_justification": "Changes the user's Bono account. What it does: List, add or remove webhook subscriptions.",
         "open_world_justification": "Works only inside the user's private Bono account; nothing on social networks, email or the public website changes.",
-        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back."
       }
     },
     "bono_list_autopilots": {
@@ -436,8 +460,8 @@
       },
       "justifications": {
         "read_only_justification": "Changes the user's Bono account. What it does: Preview, estimate, save, pause, resume or archive a campaign.",
-        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website, and asks for confirm: true first.",
-        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website. Those actions require confirm: true, set only after the user agrees.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back. Those actions require confirm: true, set only after the user agrees."
       }
     },
     "bono_autopilot_run": {
@@ -448,8 +472,8 @@
       },
       "justifications": {
         "read_only_justification": "Changes the user's Bono account. What it does: Approve, skip, retry, run now or swap the topic of a run. It spends Bono credits after the user agrees to the price.",
-        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website, and asks for confirm: true first.",
-        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website. Those actions require confirm: true, set only after the user agrees.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back. Those actions require confirm: true, set only after the user agrees."
       }
     },
     "bono_get_series": {
@@ -484,8 +508,8 @@
       },
       "justifications": {
         "read_only_justification": "Changes the user's Bono account. What it does: Run a series on a schedule through Autopilot, or change the schedule. It spends Bono credits after the user agrees to the price.",
-        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website, and asks for confirm: true first.",
-        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website. Those actions require confirm: true, set only after the user agrees.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back. Those actions require confirm: true, set only after the user agrees."
       }
     },
     "bono_instant_post": {
@@ -520,8 +544,8 @@
       },
       "justifications": {
         "read_only_justification": "Changes the user's Bono account. What it does: Publish a finished Instant session now, or cancel its auto-publish.",
-        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website, and asks for confirm: true first.",
-        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website. Those actions require confirm: true, set only after the user agrees.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back. Those actions require confirm: true, set only after the user agrees."
       }
     },
     "bono_get_insights": {
@@ -556,8 +580,8 @@
       },
       "justifications": {
         "read_only_justification": "Changes the user's Bono account. What it does: Add links and headings; rename, restyle, hide or reorder any block.",
-        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website, and asks for confirm: true first.",
-        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back."
       }
     },
     "bono_set_post_visibility": {
@@ -568,8 +592,8 @@
       },
       "justifications": {
         "read_only_justification": "Changes the user's Bono account. What it does: Publish a post on the website, or hide it.",
-        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website, and asks for confirm: true first.",
-        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website. Those actions require confirm: true, set only after the user agrees.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back. Those actions require confirm: true, set only after the user agrees."
       }
     },
     "bono_get_inbox": {
@@ -592,8 +616,8 @@
       },
       "justifications": {
         "read_only_justification": "Changes the user's Bono account. What it does: Email a reply in a conversation.",
-        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website, and asks for confirm: true first.",
-        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website. Those actions require confirm: true, set only after the user agrees.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back. Those actions require confirm: true, set only after the user agrees."
       }
     },
     "bono_list_bookings": {
@@ -616,8 +640,8 @@
       },
       "justifications": {
         "read_only_justification": "Changes the user's Bono account. What it does: Accept, decline or move a booking; the guest is told by email.",
-        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website, and asks for confirm: true first.",
-        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website. Those actions require confirm: true, set only after the user agrees.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back. Those actions require confirm: true, set only after the user agrees."
       }
     },
     "bono_get_events": {
@@ -640,8 +664,8 @@
       },
       "justifications": {
         "read_only_justification": "Changes the user's Bono account. What it does: Email every guest, or cancel the event.",
-        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website, and asks for confirm: true first.",
-        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website. Those actions require confirm: true, set only after the user agrees.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back. Those actions require confirm: true, set only after the user agrees."
       }
     },
     "bono_get_custom_site": {
@@ -700,8 +724,8 @@
       },
       "justifications": {
         "read_only_justification": "Changes the user's Bono account. What it does: Send the note-taker to a call now or later, or stop it.",
-        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website, and asks for confirm: true first.",
-        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back, so they need the user to confirm first."
+        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website. Those actions require confirm: true, set only after the user agrees.",
+        "destructive_justification": "Some of its actions delete, overwrite, cancel or send something that cannot be taken back. Those actions require confirm: true, set only after the user agrees."
       }
     },
     "bono_meeting_to_post": {
@@ -724,7 +748,7 @@
       },
       "justifications": {
         "read_only_justification": "Changes the user's Bono account. What it does: List, read, preview or request a research brief on who you are meeting. It spends Bono credits after the user agrees to the price.",
-        "open_world_justification": "Can publish, send or change something people outside Bono see, such as a social post, an email, a booking or the website, and asks for confirm: true first.",
+        "open_world_justification": "Looks up public information about the people the user is meeting. It does not contact them or post anything.",
         "destructive_justification": "Does not delete, overwrite, revoke or send anything irreversible."
       }
     },

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.11X-Ventures/bono",
+  "title": "Bono AI",
+  "description": "Draft, schedule and publish marketing content in your own trained voice. Sign in with OAuth.",
+  "version": "1.0.0",
+  "websiteUrl": "https://heybono.ai/docs/api/mcp",
+  "repository": {
+    "url": "https://github.com/11X-Ventures/bono-plugin",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://api.heybono.ai/brand/bono-icon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.heybono.ai/mcp"
+    }
+  ]
+}
